@@ -1,0 +1,22 @@
+name: 'Issue Template Linter'
+description: 'Validate GitHub issue templates for required fields and existence'
+author: 'ollieb89'
+inputs:
+  path:
+    description: 'Path to issue templates'
+    required: false
+    default: '.github/ISSUE_TEMPLATE'
+  required-fields:
+    description: 'Comma-separated list of required fields'
+    required: false
+    default: 'name,about'
+  require-at-least-one:
+    description: 'Require at least one issue template'
+    required: false
+    default: 'true'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+branding:
+  icon: 'check-square'
+  color: 'green'
